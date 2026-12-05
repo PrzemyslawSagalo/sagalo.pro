@@ -1,0 +1,22 @@
+name: Przemek Sagalo
+title: Title placeholder
+summary: Placeholder summary of professional profile.
+contact:
+  email: przemek@sagalo.pro
+  website: https://sagalo.pro
+links:
+  - label: GitHub
+    url: https://github.com/PrzemyslawSagalo
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/przemek-sagalo/
+experience:
+  - role: Role placeholder
+    company: Company placeholder
+    period: 2020 - present
+    highlights:
+      - Placeholder achievement with measurable result.
+      - Placeholder second achievement.
+skills:
+  - group: Core Stack
+    items:
+      - Skill placeholder
