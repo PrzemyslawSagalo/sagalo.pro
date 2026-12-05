@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sagalo.pro/sitemap-index.xml
-
 # LLM & AI Agent Directives
 # Specification: https://llmstxt.org
 User-agent: GPTBot
