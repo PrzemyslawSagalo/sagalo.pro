@@ -1,30 +1,41 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help lint verify build serve preview test
+# Prefer a sibling ../dev_stack checkout, else a local .dev_stack clone (the TS loader resolves it the same way).
+export DEV_STACK_DIR ?= $(if $(wildcard ../dev_stack),../dev_stack,.dev_stack)
+
+.PHONY: help dev-stack install dev cv build lint test
 
 help:
 	@echo "Available commands:"
-	@echo "  make help     - Display available workflow targets"
+	@echo "  make dev      - Start the Vite dev server (fetches dev_stack if missing)"
+	@echo "  make cv       - Validate data/cv.yaml (+ .cv.local.yaml) and compile public/cv.pdf with typst"
+	@echo "  make build    - Typecheck, generate llms*.txt, build static HTML with vite-ssg (fetches dev_stack if missing)"
+	@echo "  make install  - Install npm dependencies (npm ci)"
 	@echo "  make lint     - Run pre-commit checks on all files"
-	@echo "  make verify   - Run Astro type check (npx astro check)"
-	@echo "  make build    - Build site with Astro (npm run build)"
-	@echo "  make serve    - Run local Astro dev server (npm run dev)"
-	@echo "  make preview  - Preview production build locally (npm run preview)"
-	@echo "  make test     - Run all quality checks (lint + verify + build)"
+	@echo "  make test     - Run node:test suite"
+
+$(DEV_STACK_DIR):
+	git clone --depth 1 https://github.com/PrzemyslawSagalo/dev_stack .dev_stack
+
+dev-stack: $(DEV_STACK_DIR)
+
+install:
+	npm ci
+
+dev: dev-stack
+	npm run dev
+
+public/cv.pdf: data/cv.yaml data/cv.typ $(wildcard .cv.local.yaml)
+	npm run cv
+	typst compile --root . data/cv.typ public/cv.pdf
+
+cv: public/cv.pdf
+
+build: dev-stack
+	npm run build
 
 lint:
 	pre-commit run --all-files
 
-verify:
-	npx astro check
-
-build:
-	npm run build
-
-serve:
-	npm run dev
-
-preview:
-	npm run preview
-
-test: lint verify build
+test:
+	npm test

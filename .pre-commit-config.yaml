@@ -18,4 +18,5 @@ repos:
     rev: v0.44.0
     hooks:
       - id: markdownlint
+        exclude: ^content/
         args: [--config, .markdownlint.yaml]
